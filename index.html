@@ -2885,13 +2885,12 @@
         var tipo   = feature.properties.tipo   || '';
         var estado = feature.properties.estado || '';
         var color  = _COLORES_TUBO[tipo] || '#90a4ae';
-        var instalado = (estado === 'INSTALADO');
         var grande = (tipo === 'TPE1' || tipo === 'TPE4' || tipo === 'TPE2' || tipo === 'TPE3');
         return {
             color:     color,
             weight:    grande ? 3 : 2,
-            opacity:   instalado ? 0.9 : 0.65,
-            dashArray: instalado ? null : '6,5',
+            opacity:   0.9,
+            dashArray: null,
             className: 'redes-gas-path' + (grande ? ' tpe-grande' : '')
         };
     }
